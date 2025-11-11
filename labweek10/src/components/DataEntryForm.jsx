@@ -15,6 +15,7 @@ export default function DataEntryForm() {
     const [formData, setFormData] = useState(INITIAL_FORM_DATA);
     const [errors, setErrors] = useState({});
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [submittedData, setSubmittedData] = useState(null);
 
     const handleChange = (e) => {
         const {name, value, type, checked} = e.target;
@@ -42,6 +43,7 @@ export default function DataEntryForm() {
         e.preventDefault();
         if(validateForm()){
             console.log("Form submitted:", formData);
+            setSubmittedData(formData);
             setIsSubmitted(true);
             setFormData(INITIAL_FORM_DATA);
         }
@@ -53,7 +55,30 @@ export default function DataEntryForm() {
         {isSubmitted ? (
             <div className='success-message'>
                 <h2>You have been successfully registered!</h2>
-                <p>Welcome, {formData.name}!</p>
+                <div className='info-row'>
+                    <span className='info-label'>Name: </span>
+                    <span className='info-value'>{submittedData.name}</span>
+                </div>
+                <div className='info-row'>
+                    <span className='info-label'>Email: </span>
+                    <span className='info-value'>{submittedData.email}</span>
+                </div>
+                <div className='info-row'>
+                    <span className='info-label'>Address: </span>
+                    <span className='info-value'>{submittedData.address}</span>
+                </div>
+                <div className='info-row'>
+                    <span className='info-label'>City: </span>
+                    <span className='info-value'>{submittedData.city}</span>
+                </div>
+                <div className='info-row'>
+                    <span className='info-label'>Province: </span>
+                    <span className='info-value'>{submittedData.province}</span>
+                </div>
+                <div className='info-row'>
+                    <span className='info-label'>Postal Code: </span>
+                    <span className='info-value'>{submittedData.postal_code}</span>
+                </div>
             </div>    
         ) : (
             <form onSubmit={handleSubmit} className='data-entry-form'>
